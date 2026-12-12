@@ -1,17 +1,16 @@
 {
   "name": "notification-bridge",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Zero-dependency CLI (nb), JS SDK, and built-in MCP server for Notification Bridge by Zeaks — send interactive push notifications and wait for phone Approve/Reject/Reply taps from localhost without ngrok.",
   "type": "module",
   "license": "MIT",
   "homepage": "https://zeaks.com/notification-bridge/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Zeaks-Dev/notification-bridge.git",
-    "directory": "packages/cli"
+    "url": "https://github.com/Zeaks-Dev/notification-bridge-cli.git"
   },
   "bugs": {
-    "url": "https://github.com/Zeaks-Dev/notification-bridge/issues"
+    "url": "https://github.com/Zeaks-Dev/notification-bridge-cli/issues"
   },
   "keywords": [
     "notification-bridge",

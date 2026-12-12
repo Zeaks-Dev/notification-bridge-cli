@@ -16,7 +16,7 @@ import { askPhone, cancelNotification, sendNotification } from './client.mjs';
 
 const SERVER_INFO = {
   name: 'notification-bridge',
-  version: '0.4.1',
+  version: '0.4.2',
 };
 
 const SUPPORTED_PROTOCOL_VERSIONS = ['2025-03-26', '2024-11-05'];
