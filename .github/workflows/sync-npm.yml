@@ -1,0 +1,40 @@
+name: Mirror npm releases
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: npm-release-mirror
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    if: github.ref == 'refs/heads/main' && github.repository == 'Zeaks-Dev/notification-bridge-cli'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Mirror the latest published package
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(python3 -I .github/mirror.py)
+          if [[ -z "$version" ]]; then
+            echo "Already up to date."
+            exit 0
+          fi
+          git add -A -- README.md package.json bin src
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Mirror notification-bridge@$version from npm"
+          git tag "v$version"
+          git push --atomic origin HEAD:refs/heads/main "refs/tags/v$version"
